@@ -64,7 +64,26 @@ export interface ContactLink {
   value: string;
   href: string;
   isPlaceholder: boolean;
+  description?: string;
   placeholderNote?: string;
+}
+
+export interface WorkExperience {
+  id: string;
+  company: string;
+  role: string;
+  period: string;
+  isCurrent: boolean;
+  highlights: string[];
+}
+
+export interface EducationItem {
+  id: string;
+  degree: string;
+  institution: string;
+  period: string;
+  detail: string;
+  isCurrent: boolean;
 }
 
 export interface PortfolioData {
@@ -73,6 +92,10 @@ export interface PortfolioData {
   skillPillars: SkillPillar[];
   liveProjects: LiveProject[];
   automationProject: AutomationProject;
+  workExperience: WorkExperience[];
+  education: EducationItem[];
+  certifications: string[];
+  languages: string[];
   contacts: ContactLink[];
   totalProjects: number;
 }
@@ -98,6 +121,7 @@ export const portfolioData: PortfolioData = {
   navLinks: [
     { label: "Projects", href: "#projects" },
     { label: "Automation", href: "#automation" },
+    { label: "Experience", href: "#experience" },
     { label: "Skills", href: "#skills" },
     { label: "Contact", href: "#contact" },
   ],
@@ -252,6 +276,78 @@ export const portfolioData: PortfolioData = {
       },
     ],
   },
+  workExperience: [
+    {
+      id: "metfone-express",
+      company: "Metfone Express",
+      role: "Business IT",
+      period: "Sep 2026 – Present",
+      isCurrent: true,
+      highlights: [
+        "Built a Python Telegram bot automating 10+ daily logistics reports per post office.",
+        "Developed internal business tools, including an automated contract generator that formats ready-to-use contracts.",
+        "Designed and built web applications enabling teams to access and manage operational data.",
+        "Managed end-to-end business workflows across 3 provinces, resolving technical and process issues.",
+        "Created and maintained standardized regional price lists for sales and business operations.",
+      ],
+    },
+    {
+      id: "hk-car-inspection",
+      company: "HK Car Inspection",
+      role: "Application Support",
+      period: "Apr 2026 – Aug 2026",
+      isCurrent: false,
+      highlights: [
+        "Administered and maintained company databases for data integrity, security, and performance.",
+        "Handled hardware installation, maintenance, and support for office computers, printers, and IT equipment.",
+        "Resolved staff hardware, software, and network issues to keep daily operations running smoothly.",
+      ],
+    },
+    {
+      id: "seed-media",
+      company: "Seed Media",
+      role: "Web Developer Internship",
+      period: "Sep 2025 – Nov 2025",
+      isCurrent: false,
+      highlights: [
+        "Built a full-stack Laravel web application from scratch with authentication, full CRUD workflows, database integration, and responsive UI.",
+      ],
+    },
+    {
+      id: "tux-global-institute",
+      company: "Tux Global Institute",
+      role: "Media & Content",
+      period: "Feb 2023 – 2024",
+      isCurrent: false,
+      highlights: [
+        "Managed photography, videography, video editing, and image color correction for marketing and promotional content.",
+      ],
+    },
+  ],
+  education: [
+    {
+      id: "puc-bcs",
+      degree: "Bachelor of Computer Science",
+      institution: "Paññāsāstra University of Cambodia",
+      period: "May 2025 – May 2027",
+      detail: "Computer Science",
+      isCurrent: true,
+    },
+    {
+      id: "tux-ase",
+      degree: "Associate of Software Engineering",
+      institution: "Tux Global Institute",
+      period: "Feb 2023 – Jul 2024",
+      detail: "Associate of Computer Science",
+      isCurrent: false,
+    },
+  ],
+  certifications: [
+    "Associate of Computer Science",
+    "UX/UI Design Bootcamp",
+    "Finclusion Award by CBC",
+  ],
+  languages: ["English", "Khmer"],
   contacts: [
     {
       id: "github",
@@ -259,14 +355,15 @@ export const portfolioData: PortfolioData = {
       value: "github.com/gostavo1334",
       href: "https://github.com/gostavo1334",
       isPlaceholder: false,
+      description: "View repositories and recent shipped projects",
     },
     {
       id: "email",
       label: "Email",
-      value: "your.email@example.com",
-      href: "mailto:your.email@example.com",
-      isPlaceholder: true,
-      placeholderNote: "Placeholder — update with your real email address",
+      value: "temlimheang@gmail.com",
+      href: "mailto:temlimheang@gmail.com",
+      isPlaceholder: false,
+      description: "Send a direct email for project inquiries",
     },
     {
       id: "linkedin",
