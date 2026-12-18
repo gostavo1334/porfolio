@@ -35,7 +35,7 @@ export function Navbar({ name, navLinks, githubContact }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-md px-2 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3 sm:text-sm"
+                className="rounded-md px-1.5 py-1.5 text-[11px] font-medium text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3 sm:text-sm"
               >
                 {link.label}
               </a>

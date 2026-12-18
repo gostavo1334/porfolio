@@ -27,7 +27,7 @@ function ContactIcon({ id }: { id: ContactLink["id"] }) {
         fill="none"
         stroke="currentColor"
         strokeWidth="1.6"
-        className="h-4 w-4 text-muted"
+        className="h-4 w-4 text-foreground"
       >
         <path
           strokeLinecap="round"
@@ -112,12 +112,14 @@ export function ContactFooter({ name, role, contacts }: ContactFooterProps) {
               );
             }
 
+            const isExternal = contact.href.startsWith("http");
+
             return (
               <a
                 key={contact.id}
                 href={contact.href}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={isExternal ? "_blank" : undefined}
+                rel={isExternal ? "noopener noreferrer" : undefined}
                 data-contact-link={contact.id}
                 className="group flex flex-col justify-between rounded-xl border border-border-strong bg-surface p-4 transition-colors hover:border-accent/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
@@ -127,27 +129,44 @@ export function ContactFooter({ name, role, contacts }: ContactFooterProps) {
                       <ContactIcon id={contact.id} />
                       {contact.label}
                     </span>
-                    <svg
-                      aria-hidden="true"
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      className="h-4 w-4 text-muted transition-colors group-hover:text-accent"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M11 4h5v5m0-5-7 7M8 5H5.75A1.75 1.75 0 0 0 4 6.75v7.5C4 15.216 4.784 16 5.75 16h7.5A1.75 1.75 0 0 0 15 14.25V12"
-                      />
-                    </svg>
+                    {isExternal ? (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        className="h-4 w-4 text-muted transition-colors group-hover:text-accent"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M11 4h5v5m0-5-7 7M8 5H5.75A1.75 1.75 0 0 0 4 6.75v7.5C4 15.216 4.784 16 5.75 16h7.5A1.75 1.75 0 0 0 15 14.25V12"
+                        />
+                      </svg>
+                    ) : (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        className="h-4 w-4 text-muted transition-colors group-hover:text-accent"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          d="M4 10h12m0 0-4.5-4.5M16 10l-4.5 4.5"
+                        />
+                      </svg>
+                    )}
                   </div>
                   <p className="mt-3 truncate font-mono text-xs text-accent">
                     {contact.value}
                   </p>
                 </div>
                 <p className="mt-3 text-[11px] leading-4 text-muted">
-                  View repositories and recent shipped projects
+                  {contact.description ?? "Connect directly"}
                 </p>
               </a>
             );

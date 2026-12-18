@@ -1,5 +1,6 @@
 import { AutomationSpotlight } from "@/components/AutomationSpotlight";
 import { ContactFooter } from "@/components/ContactFooter";
+import { ExperienceSection } from "@/components/ExperienceSection";
 import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
 import { ProjectsSection } from "@/components/ProjectsSection";
@@ -12,6 +13,10 @@ export default function Home() {
     navLinks,
     liveProjects,
     automationProject,
+    workExperience,
+    education,
+    certifications,
+    languages,
     skillPillars,
     contacts,
     totalProjects,
@@ -36,6 +41,12 @@ export default function Home() {
         />
         <ProjectsSection projects={liveProjects} />
         <AutomationSpotlight project={automationProject} />
+        <ExperienceSection
+          workExperience={workExperience}
+          education={education}
+          certifications={certifications}
+          languages={languages}
+        />
         <SkillsSection pillars={skillPillars} />
       </main>
 
