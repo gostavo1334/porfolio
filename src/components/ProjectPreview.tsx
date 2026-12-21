@@ -5,8 +5,8 @@ interface ProjectPreviewProps {
   tall?: boolean;
 }
 
-function PreviewCanvas({ id }: { id: string }) {
-  switch (id) {
+function PreviewCanvas({ project }: { project: LiveProject }) {
+  switch (project.id) {
     case "b2b-customer-register":
       return (
         <div className="flex h-full flex-col justify-between gap-2.5 p-3.5 text-[11px]">
@@ -165,7 +165,6 @@ function PreviewCanvas({ id }: { id: string }) {
       );
 
     case "analyst-dashboard":
-    default:
       return (
         <div className="flex h-full flex-col justify-between gap-3 p-4 text-[11px]">
           <div className="grid grid-cols-3 gap-2">
@@ -226,13 +225,47 @@ function PreviewCanvas({ id }: { id: string }) {
           </div>
         </div>
       );
+
+    default:
+      return (
+        <div className="flex h-full flex-col justify-between gap-2.5 p-3.5 text-[11px]">
+          <div className="flex items-center justify-between gap-2 border-b border-border pb-2">
+            <span className="truncate font-medium text-slate-200">
+              {project.title}
+            </span>
+            <span className="shrink-0 rounded bg-accent-soft px-2 py-0.5 font-mono text-[10px] text-accent">
+              {project.category}
+            </span>
+          </div>
+
+          <div className="flex flex-1 flex-col justify-center gap-2 rounded-md border border-border bg-background/80 p-3">
+            <div className="line-clamp-2 text-[11px] leading-4 text-muted">
+              {project.summary}
+            </div>
+            {project.stack.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {project.stack.slice(0, 4).map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded border border-border-strong bg-surface px-1.5 py-0.5 font-mono text-[9px] text-slate-300"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      );
   }
 }
 
 export function ProjectPreview({ project, tall = false }: ProjectPreviewProps) {
+  const hasImage = Boolean(project.imageUrl?.trim());
+
   return (
     <div
-      aria-hidden="true"
+      aria-hidden={!hasImage}
       className={`flex flex-col overflow-hidden rounded-lg border border-border-strong/80 bg-[#080d1a] ${
         tall ? "h-full" : ""
       }`}
@@ -254,8 +287,22 @@ export function ProjectPreview({ project, tall = false }: ProjectPreviewProps) {
         </span>
       </div>
 
-      <div className={tall ? "h-52 flex-1 sm:h-56 md:h-auto md:min-h-[248px]" : "h-44"}>
-        <PreviewCanvas id={project.id} />
+      <div
+        className={`relative overflow-hidden ${
+          tall ? "h-52 flex-1 sm:h-56 md:h-auto md:min-h-[248px]" : "h-44"
+        }`}
+      >
+        {hasImage ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={project.imageUrl}
+            alt={`${project.title} preview screenshot`}
+            data-project-image="true"
+            className="h-full w-full object-cover object-top"
+          />
+        ) : (
+          <PreviewCanvas project={project} />
+        )}
       </div>
     </div>
   );
