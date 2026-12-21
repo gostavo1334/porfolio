@@ -5,9 +5,11 @@ import { Hero } from "@/components/Hero";
 import { Navbar } from "@/components/Navbar";
 import { ProjectsSection } from "@/components/ProjectsSection";
 import { SkillsSection } from "@/components/SkillsSection";
-import { portfolioData } from "@/data/portfolio";
+import { getPortfolioData } from "@/lib/portfolio-store";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
   const {
     profile,
     navLinks,
@@ -20,7 +22,7 @@ export default function Home() {
     skillPillars,
     contacts,
     totalProjects,
-  } = portfolioData;
+  } = await getPortfolioData();
 
   const githubContact = contacts.find((contact) => contact.id === "github");
 

@@ -34,7 +34,8 @@ export interface LiveProject {
   liveUrl: string;
   displayUrl: string;
   status: "Live";
-  host: "Vercel" | "Railway";
+  host: string;
+  imageUrl?: string;
   stack: string[];
   highlights: string[];
 }
